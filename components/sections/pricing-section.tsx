@@ -7,34 +7,34 @@ import { FloatingDotsCtaNextLink } from "@/components/ui/floating-dots-cta";
 
 const plans = [
   {
-    name: "Free",
-    title: "Plano Free",
-    price: "R$ 0",
-    period: "/mês",
-    description: "Para grupos pequenos testarem sem compromisso.",
+    name: "Avulso",
+    title: "Avulso por jogo",
+    price: "R$ 14,90",
+    period: "/partida",
+    description: "Para quem joga de vez em quando e só quer pagar quando tem pelada.",
     features: [
-      "1 grupo cadastrado",
-      "Até 15 jogadores",
-      "Bot básico (confirmações)",
+      "Sem mensalidade: paga só quando joga",
+      "Bot no grupo com confirmações e lista de presença",
+      "Sorteio de times e placar da partida",
     ],
-    cta: "Começar grátis",
+    cta: "Usar avulso",
     popular: false,
   },
   {
-    name: "Pro",
-    title: "Plano Pro",
-    price: "R$ 29,90",
-    period: "/mês",
-    description: "Para o admin que quer automação completa.",
+    name: "Mensal",
+    title: "Assinatura mensal",
+    price: "R$ 39,90",
+    period: "/grupo/mês",
+    description: "Para o grupo que joga toda semana e quer automação completa.",
     features: [
-      "Grupos, Jogadores & Partidas Ilimitadas",
+      "Partidas e jogadores ilimitados no grupo",
       "Bot completo com Cobranças Automáticas",
       "Sorteio inteligente de times",
       "Tabelas de artilharia & Estatísticas",
       "Notificações push & Lembretes",
       "Suporte prioritário",
     ],
-    cta: "Assinar Pro",
+    cta: "Assinar mensal",
     popular: true,
   },
 ];
@@ -94,7 +94,7 @@ export const PricingSection: React.FC = () => {
             Menos que o valor de um lanche por mês
           </h2>
           <p className="text-slate-600 text-base sm:text-lg max-w-xl mx-auto">
-            Comece grátis e evolua conforme seu grupo cresce. Sem contratos, cancele quando quiser.
+            Pague por jogo ou assine e economize a partir de 3 peladas no mês. Sem contratos, cancele quando quiser.
           </p>
         </div>
 
@@ -204,7 +204,7 @@ export const PricingSection: React.FC = () => {
         </div>
 
         <p className="mt-10 text-center text-xs text-slate-400">
-          Primeiro mês grátis pra testar o Pro completo. Sem cartão agora — combinamos o pagamento com você depois.
+          Primeiro mês grátis pra testar a assinatura completa. Sem cartão agora — combinamos o pagamento com você depois.
         </p>
       </div>
     </section>

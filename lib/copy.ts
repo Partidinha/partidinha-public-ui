@@ -180,7 +180,7 @@ export const FAQS = [
     id: 6,
     question: "Preciso pagar pra testar?",
     answer:
-      "Não. O primeiro mês do Plano Pro é grátis, sem pedir cartão. Sem contrato — se não gostar, cancela quando quiser.",
+      "Não. O primeiro mês da assinatura mensal é grátis, sem pedir cartão. Sem contrato — se não gostar, cancela quando quiser.",
   },
   {
     id: 7,

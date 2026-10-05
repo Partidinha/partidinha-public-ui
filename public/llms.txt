@@ -23,9 +23,9 @@ Os jogadores não precisam instalar nada: interagem marcando o bot no grupo com 
 
 ## Planos e preços
 
-- Plano Free (R$ 0/mês): 1 grupo, até 15 jogadores, bot básico de confirmações.
-- Plano Pro (R$ 29,90/mês): grupos, jogadores e partidas ilimitados; bot completo com cobranças automáticas; sorteio inteligente de times; artilharia e estatísticas; notificações push e lembretes; suporte prioritário.
-- O primeiro mês do Pro é grátis, sem cartão de crédito. Sem contrato; cancela quando quiser.
+- Avulso por jogo (R$ 14,90/partida): sem mensalidade; bot com confirmações e lista de presença; sorteio de times e placar da partida.
+- Assinatura mensal (R$ 39,90/grupo/mês): partidas e jogadores ilimitados no grupo; bot completo com cobranças automáticas; sorteio inteligente de times; artilharia e estatísticas; notificações push e lembretes; suporte prioritário.
+- O primeiro mês da assinatura é grátis, sem cartão de crédito. Sem contrato; cancela quando quiser.
 
 ## Páginas
 

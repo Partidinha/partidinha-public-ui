@@ -44,22 +44,22 @@ Gols, assistências e cartões são registrados durante o jogo. Ao final, o bot 
 
 ## Planos e preços
 
-### Plano Free: R$ 0/mês
-Para grupos pequenos testarem sem compromisso.
-- 1 grupo cadastrado
-- Até 15 jogadores
-- Bot básico (confirmações)
+### Avulso por jogo: R$ 14,90/partida
+Para quem joga de vez em quando e só quer pagar quando tem pelada.
+- Sem mensalidade: paga só quando joga
+- Bot no grupo com confirmações e lista de presença
+- Sorteio de times e placar da partida
 
-### Plano Pro: R$ 29,90/mês
-Para o admin que quer automação completa.
-- Grupos, jogadores e partidas ilimitados
+### Assinatura mensal: R$ 39,90/grupo/mês
+Para o grupo que joga toda semana e quer automação completa.
+- Partidas e jogadores ilimitados no grupo
 - Bot completo com cobranças automáticas
 - Sorteio inteligente de times
 - Tabelas de artilharia e estatísticas
 - Notificações push e lembretes
 - Suporte prioritário
 
-O primeiro mês do Plano Pro é grátis, sem pedir cartão. Sem contrato: dá para cancelar quando quiser.
+O primeiro mês da assinatura mensal é grátis, sem pedir cartão. A partir de 3 jogos no mês, a assinatura sai mais barata que o avulso. Sem contrato: dá para cancelar quando quiser.
 
 ## Perguntas frequentes
 
@@ -79,7 +79,7 @@ Não. O bloqueio fica nas configurações do grupo e é opcional. Dá para usar 
 Ainda não. O bot automatiza os lembretes no grupo e o controle de quem pagou, mas quem recebe o pagamento (Pix, dinheiro etc.) é o administrador, que depois marca no app quem já acertou.
 
 ### Preciso pagar para testar?
-Não. O primeiro mês do Plano Pro é grátis, sem cartão e sem contrato.
+Não. O primeiro mês da assinatura mensal é grátis, sem cartão e sem contrato.
 
 ### Dá para usar em mais de uma pelada com a mesma conta?
 Sim. É possível gerenciar vários grupos com a mesma conta, cada um com suas próprias configurações e cobranças.
