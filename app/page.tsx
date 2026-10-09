@@ -12,6 +12,7 @@ import { FaqSection } from "@/components/sections/faq-section";
 import { CtaSection } from "@/components/sections/cta-section";
 import { Footer } from "@/components/layout/footer";
 import { TeamRaffleModal } from "@/components/widgets/team-raffle-modal";
+import { BotQrPopup } from "@/components/widgets/bot-qr-popup";
 import { ScrollAnimations } from "@/components/animations/scroll-animations";
 import { ScrollDepthTracker } from "@/components/analytics/scroll-depth-tracker";
 
@@ -46,6 +47,9 @@ export default function Home() {
         </main>
         <Footer />
       </div>
+
+      {/* QR code do bot (só desktop) */}
+      <BotQrPopup />
 
       {/* Interactive Modal */}
       <TeamRaffleModal
