@@ -28,10 +28,10 @@ export default function robots(): MetadataRoute.Robots {
       {
         userAgent: ["*", ...AI_CRAWLERS],
         allow: "/",
-        // /bot-start: redirect para o WhatsApp (noindex)
+        // /bot-start e /evento-admins-fla: redirects para o WhatsApp (noindex)
         // /apresentacoes/: pitch decks privados (noindex)
         // /ingest/: proxy do PostHog
-        disallow: ["/bot-start", "/apresentacoes/", "/ingest/"],
+        disallow: ["/bot-start", "/evento-admins-fla","/apresentacoes/", "/ingest/"],
       },
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

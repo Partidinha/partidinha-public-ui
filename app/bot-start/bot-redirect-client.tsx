@@ -8,7 +8,17 @@ import {
   getWhatsAppRedirectUrl,
 } from "@/lib/bot-redirect";
 
-export function BotRedirectClient() {
+type BotRedirectClientProps = {
+  /** URL de destino no WhatsApp; padrão é o link do bot. */
+  targetUrl?: string;
+  /** Identifica a página de origem no evento do PostHog. */
+  source?: string;
+};
+
+export function BotRedirectClient({
+  targetUrl = getWhatsAppRedirectUrl(),
+  source = "bot-start",
+}: BotRedirectClientProps) {
   const searchParams = useSearchParams();
   const redirectedRef = useRef(false);
 
@@ -16,7 +26,6 @@ export function BotRedirectClient() {
     if (redirectedRef.current) return;
     redirectedRef.current = true;
 
-    const targetUrl = getWhatsAppRedirectUrl();
     const trackingParams = extractTrackingParams(searchParams);
 
     // Dispara o evento de rastreamento no PostHog com sendBeacon para garantir entrega antes do unload
@@ -26,6 +35,7 @@ export function BotRedirectClient() {
         {
           destination: "whatsapp",
           target_url: targetUrl,
+          source,
           ...trackingParams,
         },
         {
@@ -43,7 +53,7 @@ export function BotRedirectClient() {
     }, 50);
 
     return () => clearTimeout(timer);
-  }, [searchParams]);
+  }, [searchParams, targetUrl, source]);
 
   return (
     <div
