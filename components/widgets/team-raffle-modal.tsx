@@ -5,16 +5,21 @@ import { Shuffle } from "lucide-react";
 import posthog from "posthog-js";
 import { Modal } from "@/components/ui/modal";
 import { shuffleArray } from "@/lib/utils";
+import type { Lang } from "@/lib/lang";
+import { getDictionary } from "@/lib/i18n";
 
 export interface TeamRaffleModalProps {
   isOpen: boolean;
   onClose: () => void;
+  lang?: Lang;
 }
 
 export const TeamRaffleModal: React.FC<TeamRaffleModalProps> = ({
   isOpen,
   onClose,
+  lang = "pt",
 }) => {
+  const copy = getDictionary(lang).widgets.raffleModal;
   const defaultPlayers = [
     { name: "Carlos", rating: "8.5" },
     { name: "Renan", rating: "8.0" },
@@ -40,19 +45,14 @@ export const TeamRaffleModal: React.FC<TeamRaffleModalProps> = ({
     posthog.capture("team_raffle_shuffled", {
       shuffle_count: shuffleCountRef.current,
       player_count: defaultPlayers.length,
+      lang,
     });
   };
 
   return (
-    <Modal
-      isOpen={isOpen}
-      onClose={onClose}
-      title="🔀 Widget de Sorteio de Times"
-    >
+    <Modal isOpen={isOpen} onClose={onClose} title={copy.title}>
       <div className="space-y-4">
-        <p className="text-xs text-slate-600">
-          Simule como o algoritmo do Partidinha divide os 10 jogadores confirmados em 2 times equilibrados:
-        </p>
+        <p className="text-xs text-slate-600">{copy.description}</p>
 
         <button
           type="button"
@@ -60,13 +60,13 @@ export const TeamRaffleModal: React.FC<TeamRaffleModalProps> = ({
           className="w-full bg-sky-600 hover:bg-sky-500 text-white font-bold py-2.5 rounded-xl text-xs transition shadow-xs flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
         >
           <Shuffle aria-hidden="true" className="w-4 h-4" />
-          <span>Sortear Agora!</span>
+          <span>{copy.button}</span>
         </button>
 
         <div className="grid grid-cols-2 gap-3 text-xs font-mono pt-2">
           <div className="bg-sky-50 border border-sky-200 p-3 rounded-xl">
             <div className="font-bold text-sky-700 mb-1.5 font-sans">
-              🔵 Time Azul
+              {copy.teamBlue}
             </div>
             <ul className="space-y-1 text-slate-800 text-[11px]">
               {teamBlue.map((p, i) => (
@@ -79,7 +79,7 @@ export const TeamRaffleModal: React.FC<TeamRaffleModalProps> = ({
 
           <div className="bg-cyan-50 border border-cyan-200 p-3 rounded-xl">
             <div className="font-bold text-cyan-700 mb-1.5 font-sans">
-              🌐 Time Ciano
+              {copy.teamCyan}
             </div>
             <ul className="space-y-1 text-slate-800 text-[11px]">
               {teamCyan.map((p, i) => (

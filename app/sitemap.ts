@@ -7,19 +7,25 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: SITE_URL,
-      lastModified: new Date("2026-09-25"),
+      lastModified: new Date("2026-12-18"),
       changeFrequency: "weekly",
       priority: 1,
     },
     {
+      url: `${SITE_URL}/sobre`,
+      lastModified: new Date("2026-12-18"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${SITE_URL}/termos-de-uso`,
-      lastModified: new Date("2026-09-04"),
+      lastModified: new Date("2026-12-18"),
       changeFrequency: "yearly",
       priority: 0.3,
     },
     {
       url: `${SITE_URL}/politica-de-privacidade`,
-      lastModified: new Date("2026-09-04"),
+      lastModified: new Date("2026-12-18"),
       changeFrequency: "yearly",
       priority: 0.3,
     },

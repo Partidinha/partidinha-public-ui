@@ -5,19 +5,16 @@ import Image from "next/image";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import posthog from "posthog-js";
+import type { Lang } from "@/lib/lang";
+import { getDictionary } from "@/lib/i18n";
 import BotQr from "../../app/bot-qr.webp";
 
 const SHOW_DELAY_MS = 2500;
-// Only desktop: wide viewport with a precise pointer (excludes tablets/phones).
 const DESKTOP_QUERY = "(min-width: 1024px) and (pointer: fine)";
 
-/**
- * Card fixo no canto inferior direito, só no desktop, com o QR code que leva
- * a /bot-start — a pessoa aponta o celular e cai direto no bot do WhatsApp.
- */
-export const BotQrPopup: React.FC = () => {
+export const BotQrPopup: React.FC<{ lang?: Lang }> = ({ lang = "pt" }) => {
+  const copy = getDictionary(lang).widgets.botQr;
   const [isOpen, setIsOpen] = useState(false);
-  // Fechar vale só para esta visita: no reload o card aparece de novo.
   const dismissedRef = useRef(false);
   const shouldReduceMotion = useReducedMotion();
 
@@ -31,7 +28,7 @@ export const BotQrPopup: React.FC = () => {
       if (mql.matches) {
         timer = setTimeout(() => {
           setIsOpen(true);
-          posthog.capture("bot_qr_popup_shown");
+          posthog.capture("bot_qr_popup_shown", { lang });
         }, SHOW_DELAY_MS);
       } else {
         setIsOpen(false);
@@ -44,19 +41,19 @@ export const BotQrPopup: React.FC = () => {
       clearTimeout(timer);
       mql.removeEventListener("change", sync);
     };
-  }, []);
+  }, [lang]);
 
   const handleClose = () => {
     dismissedRef.current = true;
     setIsOpen(false);
-    posthog.capture("bot_qr_popup_closed");
+    posthog.capture("bot_qr_popup_closed", { lang });
   };
 
   return (
     <AnimatePresence>
       {isOpen && (
         <motion.aside
-          aria-label="Fale com o bot do Partidinha pelo WhatsApp"
+          aria-label={copy.asideAria}
           className="fixed bottom-6 right-6 z-40 hidden lg:block w-[220px] origin-bottom-right"
           initial={
             shouldReduceMotion
@@ -81,7 +78,7 @@ export const BotQrPopup: React.FC = () => {
               type="button"
               onClick={handleClose}
               className="absolute top-3 right-3 z-20 w-7 h-7 rounded-full flex items-center justify-center text-slate-400 hover:text-slate-700 hover:bg-white/80 transition"
-              aria-label="Fechar"
+              aria-label={copy.closeAria}
             >
               <X aria-hidden="true" className="w-4 h-4" />
             </button>
@@ -93,10 +90,10 @@ export const BotQrPopup: React.FC = () => {
                     <span className="absolute inset-0 rounded-full bg-emerald-400 animate-ping opacity-75" />
                     <span className="relative w-2 h-2 rounded-full bg-emerald-500" />
                   </span>
-                  Bot online
+                  {copy.onlineBadge}
                 </p>
                 <h2 className="font-display text-slate-900 text-base leading-tight mt-1">
-                  Fale com o bot no WhatsApp
+                  {copy.title}
                 </h2>
               </div>
 
@@ -108,14 +105,14 @@ export const BotQrPopup: React.FC = () => {
               >
                 <Image
                   src={BotQr}
-                  alt="QR code que abre a conversa com o bot do Partidinha no WhatsApp"
+                  alt={copy.qrAlt}
                   className="w-full h-auto"
                   sizes="190px"
                 />
               </motion.div>
 
               <p className="text-[11px] text-slate-500 leading-snug text-center">
-                Aponte a câmera do celular e comece a organizar sua pelada.
+                {copy.caption}
               </p>
             </div>
           </div>

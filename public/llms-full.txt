@@ -1,97 +1,42 @@
-# Partidinha
+# Partidinha — Documentação Institucional e de Produto
 
-> Partidinha é um bot de WhatsApp (com app para o administrador) que organiza peladas e jogos de futebol amador direto no grupo do WhatsApp: lista de presença automática, cobrança de quem está devendo, sorteio de times e estatísticas de gols e assistências. Produto brasileiro, conteúdo em português (pt-BR).
+> O Partidinha é uma startup brasileira digital-native de Sports Tech (PARTIDINHA INOVA SIMPLES (I.S.), CNPJ 70.510.144/0001-73) que está construindo a rede social dos atletas de final de semana — unindo um bot com IA no WhatsApp a um app mobile para organizadores e grupos esportivos amadores. Site disponível em português (`?lang=pt`) e inglês (`?lang=en`).
 
-- Site: https://partidinha.com/
-- App do administrador: https://app.partidinha.com/
+- Site (PT): https://partidinha.com/
+- Site (EN): https://partidinha.com/?lang=en
+- Sobre o Partidinha (PT): https://partidinha.com/sobre
+- About Partidinha (EN): https://partidinha.com/sobre?lang=en
+- App em produção: https://app.partidinha.com/
+- Instagram oficial: https://www.instagram.com/partidinhaapp (@partidinhaapp)
 - Contato: contato@partidinha.com
-- Resumo curto: https://partidinha.com/llms.txt
 
-## O problema
+## Dados da Empresa e Reconhecimento Institucional
 
-Em grupos de pelada no WhatsApp, o administrador costuma perder horas por semana: a lista de confirmados se perde no meio de memes e áudios, há desistências de última hora, ele vira "o chato" que cobra dinheiro de amigo no privado e o sorteio de times no papel consome tempo de quadra.
+- Razão Social: PARTIDINHA INOVA SIMPLES (I.S.)
+- CNPJ: 70.510.144/0001-73
+- Sede: Palmas, TO — Brasil
+- Modelo de negócio: SaaS (B2C & B2B2C)
+- Estágio atual: Em Produção · Beta Público Ativo (bot com IA no WhatsApp e app mobile ativos em partidas semanais reais e parceria com arena esportiva local).
+- Programa Centelha 3 Tocantins: Participante selecionado no programa nacional de estímulo ao empreendedorismo inovador promovido pelo MCTI e pela Finep (Governo Federal), com execução estadual da FAPT e do Governo do Estado do Tocantins (https://programacentelha.com.br/to).
 
-## A solução
+## Time Fundador
 
-O Partidinha coloca um bot dentro do próprio grupo do WhatsApp. Os jogadores não instalam nada: marcam o bot no grupo e usam comandos simples, como "@Partidinha Bot entrar" ou "sair". Só o administrador usa o app para criar o grupo, as partidas e marcar pagamentos. Quando o bot entra no grupo, envia um menu explicativo; se alguém digitar um comando errado, ele responde mostrando as opções corretas.
+- **Kennedy Santos** — Co-founder · App, UX e Growth. Engenheiro de Software Sênior, pós-graduado pela UNIPDS, focado em produtos digitais, interfaces mobile e experiência do usuário com React e React Native. LinkedIn: https://www.linkedin.com/in/qnedy
+- **Alexandre Kavalerski** — Founder · Produto e Estratégia. Engenheiro de Software Sênior no CESAR em projetos internacionais e Mestre em Ciência da Computação pelo CIn/UFPE. LinkedIn: https://www.linkedin.com/in/alexandrekavalerski
+- **Alexandre Moraes** — Co-founder · Plataforma e Infra. Engenheiro de Software Sênior e Tech Lead na Sambatech, especialista em sistemas distribuídos e cloud (NestJS, PostgreSQL, AWS). LinkedIn: https://www.linkedin.com/in/alexandremt
 
-## Recursos
+## Problema e Solução
 
-### Bot no WhatsApp
-O bot entra direto no grupo pelo link de convite e responde instantaneamente aos comandos. O grupo não precisa baixar nenhum app extra. Funciona em qualquer grupo em que o usuário seja administrador.
+Organizadores voluntários perdem horas toda semana com listas caóticas no WhatsApp, desistências, cobrança de amigos inadimplentes e sorteio manual no papel. O Partidinha resolve isso sem exigir que nenhum jogador instale aplicativo: o bot com IA opera direto no grupo do WhatsApp existente, enquanto o organizador controla agenda, finanças, sorteio equilibrado e placar pelo app mobile (https://app.partidinha.com/).
 
-### Confirmações de presença
-O bot anuncia cada partida no grupo e monta a lista de confirmados automaticamente, ajudando a garantir time completo.
+## Planos SaaS
 
-### Cobrança de devedores
-O admin marca no app quem pagou, e o bot manda lembretes educados e periódicos no grupo para quem ainda deve, de forma imparcial.
+- **Avulso por jogo (R$ 14,90/partida):** sem mensalidade, bot de lista de presença, sorteio de times e placar.
+- **Assinatura mensal (R$ 39,90/grupo/mês):** partidas ilimitadas, cobrança automática no grupo, sorteio inteligente e rankings de artilharia. Primeiro mês grátis sem cartão; gratuito para todos os jogadores.
 
-### Controle de pagamentos
-Depois de cada jogo, o admin marca quem pagou. A tela mostra o saldo pago e os devedores. Opcionalmente, o bot impede quem está devendo de confirmar presença nas próximas peladas até o admin registrar o pagamento. Cobrança e bloqueio podem ficar desligados; o admin usa só o que quiser.
+## Páginas Públicas
 
-### Sorteio de times
-No dia do jogo, o admin sorteia os times em segundos a partir da lista de confirmados, sem papelzinho.
-
-### Estatísticas em tempo real
-Gols, assistências e cartões são registrados durante o jogo. Ao final, o bot publica no grupo a imagem do ranking de artilheiros.
-
-## Como funciona (4 passos)
-
-1. Crie seu grupo: baixe o app, crie a conta e cadastre o time em menos de 2 minutos.
-2. O bot entra no WhatsApp: cole o link de convite do grupo; o bot entra e se apresenta aos atletas.
-3. Crie a partida: defina data, hora e valor no app; o bot anuncia no grupo e coleta as confirmações.
-4. Só chegar e jogar: sorteie os times, anote os gols no app e acompanhe o resultado no grupo.
-
-## Planos e preços
-
-### Avulso por jogo: R$ 14,90/partida
-Para quem joga de vez em quando e só quer pagar quando tem pelada.
-- Sem mensalidade: paga só quando joga
-- Bot no grupo com confirmações e lista de presença
-- Sorteio de times e placar da partida
-
-### Assinatura mensal: R$ 39,90/grupo/mês
-Para o grupo que joga toda semana e quer automação completa.
-- Partidas e jogadores ilimitados no grupo
-- Bot completo com cobranças automáticas
-- Sorteio inteligente de times
-- Tabelas de artilharia e estatísticas
-- Notificações push e lembretes
-- Suporte prioritário
-
-O primeiro mês da assinatura mensal é grátis, sem pedir cartão. A partir de 3 jogos no mês, a assinatura sai mais barata que o avulso. Sem contrato: dá para cancelar quando quiser.
-
-## Perguntas frequentes
-
-### Meu grupo precisa baixar o app?
-Não. Apenas o administrador baixa o aplicativo. Os jogadores interagem com o bot diretamente no grupo do WhatsApp, marcando o bot e digitando comandos simples como entrar ou sair.
-
-### O bot funciona em qualquer grupo de WhatsApp?
-Sim. Basta ser admin do grupo e fornecer o link de convite dentro do app Partidinha. O bot entra em instantes.
-
-### E se alguém não souber usar os comandos?
-Assim que entra no grupo, o bot manda um menu explicativo simples. Se alguém digitar algo errado, ele envia uma mensagem amigável mostrando os comandos corretos.
-
-### Sou obrigado a bloquear quem atrasa o pagamento?
-Não. O bloqueio fica nas configurações do grupo e é opcional. Dá para usar só a lista de presença e o sorteio de times, com cobrança e bloqueio desligados.
-
-### O Partidinha cobra automaticamente via Pix ou cartão?
-Ainda não. O bot automatiza os lembretes no grupo e o controle de quem pagou, mas quem recebe o pagamento (Pix, dinheiro etc.) é o administrador, que depois marca no app quem já acertou.
-
-### Preciso pagar para testar?
-Não. O primeiro mês da assinatura mensal é grátis, sem cartão e sem contrato.
-
-### Dá para usar em mais de uma pelada com a mesma conta?
-Sim. É possível gerenciar vários grupos com a mesma conta, cada um com suas próprias configurações e cobranças.
-
-## Depoimentos
-
-- Alexandre, admin de pelada há 4 anos (TO): deixou de gastar cerca de 2 horas por semana organizando a pelada; cria a partida em 30 segundos e o bot faz o resto.
-- Bruno, admin de pelada há 2 anos (PE): com a cobrança automática, ninguém mais fica meses devendo, e o bot cobra de forma imparcial no grupo.
-- Arthur, admin de pelada há 2 anos (TO): trocou o sorteio no papel pelo app e passou a ter estatísticas de todo jogo no grupo.
-
-## Páginas
-
-- [Página inicial](https://partidinha.com/): apresentação do produto, recursos, planos e perguntas frequentes.
-- [Termos de Uso](https://partidinha.com/termos-de-uso): regras de uso do app e do bot de WhatsApp, pagamentos, responsabilidades e cancelamento de conta.
-- [Política de Privacidade](https://partidinha.com/politica-de-privacidade): como o Partidinha coleta, usa e protege os dados de administradores e jogadores, em conformidade com a LGPD.
+- [Página inicial](https://partidinha.com/) | [English Home](https://partidinha.com/?lang=en)
+- [Sobre o Partidinha](https://partidinha.com/sobre) | [About Partidinha (English)](https://partidinha.com/sobre?lang=en)
+- [Termos de Uso](https://partidinha.com/termos-de-uso)
+- [Política de Privacidade](https://partidinha.com/politica-de-privacidade)

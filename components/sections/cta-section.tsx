@@ -3,12 +3,14 @@
 import React from "react";
 import posthog from "posthog-js";
 import { FloatingDotsCtaLink } from "@/components/ui/floating-dots-cta";
-import { BOT_START_PATH, WEB_APP_URL } from "@/lib/copy";
+import { BOT_START_PATH, WEB_APP_URL, type Lang } from "@/lib/lang";
+import { getDictionary } from "@/lib/i18n";
 
-export const CtaSection: React.FC = () => {
+export const CtaSection: React.FC<{ lang?: Lang }> = ({ lang = "pt" }) => {
+  const copy = getDictionary(lang).cta;
+
   return (
     <section aria-labelledby="cta-title" className="py-20 sm:py-28 bg-[#0B1926] text-white relative overflow-hidden">
-      {/* STATIC GRID (same pattern as hero, no animation) */}
       <div
         aria-hidden="true"
         className="absolute inset-0 z-0 pointer-events-none"
@@ -27,11 +29,11 @@ export const CtaSection: React.FC = () => {
 
       <div className="max-w-5xl mx-auto px-4 text-center relative z-10 space-y-6 gsap-reveal">
         <h2 id="cta-title" className="text-4xl sm:text-6xl lg:text-7xl font-display tracking-tight text-white">
-          Bora pro campo? <span aria-hidden="true">⚽</span>
+          {copy.title} <span aria-hidden="true">⚽</span>
         </h2>
 
         <p className="text-slate-300 text-base sm:text-lg max-w-xl mx-auto font-normal">
-          Crie seu grupo grátis em menos de 2 minutos. Seu time vai agradecer e você vai voltar a jogar sem estresse.
+          {copy.subtitle}
         </p>
 
         <div className="pt-4 flex flex-col items-center justify-center gap-4">
@@ -43,14 +45,15 @@ export const CtaSection: React.FC = () => {
               className="w-full sm:w-auto bg-gradient-to-r from-sky-500 via-sky-600 to-cyan-600 hover:brightness-110 text-white font-extrabold px-10 py-4 rounded-full text-base shadow-cta-glow transition hover:scale-105 active:scale-95"
               onClick={() =>
                 posthog.capture("cta_section_cta_clicked", {
-                  cta_label: "Acessar o bot",
+                  cta_label: copy.primaryCta,
                   cta_href: BOT_START_PATH,
                   cta_location: "bottom_cta_section",
                   destination: "whatsapp",
+                  lang,
                 })
               }
             >
-              Acessar o bot
+              {copy.primaryCta}
             </FloatingDotsCtaLink>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-4 sm:gap-6 text-sm">
@@ -59,27 +62,28 @@ export const CtaSection: React.FC = () => {
               className="font-medium text-sky-300 hover:text-sky-200 underline underline-offset-4 transition"
               onClick={() =>
                 posthog.capture("cta_section_webapp_clicked", {
-                  cta_label: "Criar pelo App",
+                  cta_label: copy.webAppCta,
                   cta_href: WEB_APP_URL,
                   cta_location: "bottom_cta_section",
                   destination: "web_app",
+                  lang,
                 })
               }
             >
-              Criar pelo App <span aria-hidden="true">→</span>
+              {copy.webAppCta} <span aria-hidden="true">→</span>
             </a>
             <span aria-hidden="true" className="text-slate-600 hidden sm:inline">•</span>
             <a
               href="#planos"
               className="font-semibold text-slate-300 hover:text-white transition"
             >
-              Ver planos e preços <span aria-hidden="true">→</span>
+              {copy.pricingCta} <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>
 
         <p className="text-xs text-slate-400 pt-2 font-mono">
-          Sem necessidade de cartão de crédito. Teste 100% grátis.
+          {copy.footnote}
         </p>
       </div>
     </section>

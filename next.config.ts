@@ -4,6 +4,15 @@ import { withAeo } from "aeo.js/next";
 const nextConfig: NextConfig = {
   turbopack: {},
   skipTrailingSlashRedirect: true,
+  async redirects() {
+    return [
+      {
+        source: "/about",
+        destination: "/sobre?lang=en",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       {
@@ -52,4 +61,3 @@ export default withAeo({
     },
   },
 });
-

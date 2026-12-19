@@ -1,11 +1,12 @@
 import React from "react";
+import type { Lang } from "@/lib/lang";
+import { getDictionary } from "@/lib/i18n";
 
-/**
- * Floating hero card styled like a real WhatsApp group chat (same visual language as
- * conteudo/carrosseis/proposta-partidinha/instagram/slide-05.html): WhatsApp glyph +
- * group header, then a player calling the bot and the bot replying in the group.
- */
-export const WhatsAppStatusBlock: React.FC = () => {
+export const WhatsAppStatusBlock: React.FC<{ lang?: Lang }> = ({
+  lang = "pt",
+}) => {
+  const copy = getDictionary(lang).widgets.whatsappStatus;
+
   return (
     <div className="rounded-[14px] bg-[#0B141A] px-2 py-2 sm:px-3 sm:py-2.5 w-full space-y-1.5 sm:space-y-2">
       <div className="flex items-center gap-1.5 sm:gap-2 pb-1.5 sm:pb-2 border-b border-white/[0.08]">
@@ -16,10 +17,10 @@ export const WhatsAppStatusBlock: React.FC = () => {
         </div>
         <div className="leading-tight min-w-0">
           <p className="text-[7px] sm:text-[10px] font-bold text-white truncate">
-            Pelada das Quintas FC ⚽
+            {copy.groupTitle}
           </p>
           <p className="text-[6px] sm:text-[8px] text-slate-400 truncate">
-            Grupo • 24 participantes
+            {copy.participants}
           </p>
         </div>
       </div>
@@ -30,7 +31,8 @@ export const WhatsAppStatusBlock: React.FC = () => {
             Gabriel
           </p>
           <p className="text-[6.5px] sm:text-[9.5px] leading-snug text-white font-medium break-words sm:whitespace-nowrap">
-            <span className="text-sky-300 font-bold">@Partidinha Bot</span> entrar
+            <span className="text-sky-300 font-bold">@Partidinha Bot</span>{" "}
+            {copy.commandVerb}
           </p>
           <p className="text-[5px] sm:text-[7px] text-emerald-200/60 text-right mt-0.5">
             18:31 <span className="text-sky-300">✓</span>
@@ -44,16 +46,16 @@ export const WhatsAppStatusBlock: React.FC = () => {
             Partidinha Bot
           </span>
           <span className="text-[4.5px] sm:text-[6.5px] font-extrabold uppercase tracking-wide px-1 py-[1px] rounded bg-sky-400/20 text-sky-300 flex-shrink-0">
-            Bot
+            {copy.botTag}
           </span>
         </div>
         <div className="text-[6.5px] sm:text-[9.5px] text-slate-100 leading-snug font-medium break-words sm:whitespace-nowrap">
           <div className="game-header">
-            ⚽ Pelada das Quintas FC (Sáb, 18:00) <br />
-            📍 Campo do Bairro Novo
+            {copy.matchHeaderLine1} <br />
+            {copy.matchHeaderLine2}
           </div>
           <br />
-          ✅ Gabriel entrou! <span className="opacity-70">(14/14)</span>
+          {copy.confirmedLine} <span className="opacity-70">(14/14)</span>
         </div>
       </div>
     </div>

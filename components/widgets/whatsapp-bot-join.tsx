@@ -1,15 +1,11 @@
 import React from "react";
 import { ArrowLeft, Video, Phone, Smile, Paperclip, Mic } from "lucide-react";
+import type { Lang } from "@/lib/lang";
+import { getDictionary } from "@/lib/i18n";
 
-/**
- * Tela estática de WhatsApp mostrando o bot entrando no grupo e se apresentando.
- * Preenche a moldura de celular do FeatureSteps (Passo 02).
- *
- * Todas as medidas usam `cqw` para acompanhar a largura da moldura, que muda
- * conforme o breakpoint/altura da viewport. A referência de desenho é a mesma
- * dos screenshots do app (380px de largura), então 1px = 100/380 = 0.263cqw.
- */
-export const WhatsAppBotJoin: React.FC = () => {
+export const WhatsAppBotJoin: React.FC<{ lang?: Lang }> = ({ lang = "pt" }) => {
+  const copy = getDictionary(lang).widgets.whatsappJoin;
+
   return (
     <div className="w-full h-full flex flex-col bg-[#ECE5DD] font-sans select-none">
       {/* Barra de topo estilo WhatsApp */}
@@ -19,9 +15,9 @@ export const WhatsAppBotJoin: React.FC = () => {
           ⚽
         </div>
         <div className="leading-tight min-w-0 flex-1">
-          <div className="text-white text-[2.9cqw] font-bold truncate">Pelada das Quintas FC</div>
+          <div className="text-white text-[2.9cqw] font-bold truncate">{copy.groupTitle}</div>
           <div className="text-emerald-100/70 text-[2.4cqw] truncate">
-            Renan, Pedrinho, Neco e mais 11
+            {copy.groupMembers}
           </div>
         </div>
         <Video className="w-[3.4cqw] h-[3.4cqw] text-white/80 shrink-0" />
@@ -32,13 +28,14 @@ export const WhatsAppBotJoin: React.FC = () => {
       <div className="flex-1 flex flex-col justify-end overflow-hidden p-[2.6cqw] space-y-[1.6cqw]">
         <div className="text-center">
           <span className="bg-white/80 text-slate-500 text-[2.2cqw] font-semibold px-[2.1cqw] py-[0.5cqw] rounded-[1.6cqw] shadow-xs">
-            HOJE
+            {copy.todayPill}
           </span>
         </div>
 
         <div className="text-center">
           <span className="bg-[#FFF3C4] text-slate-600 text-[2.2cqw] px-[2.1cqw] py-[0.5cqw] rounded-[1.6cqw] shadow-xs inline-block">
-            Renan adicionou <strong>Bot do Partidinha</strong>
+            {copy.systemAddedPrefix}
+            <strong>{copy.botName}</strong>
           </span>
         </div>
 
@@ -46,21 +43,25 @@ export const WhatsAppBotJoin: React.FC = () => {
         <div className="max-w-[92%]">
           <div className="bg-white rounded-[2.1cqw] rounded-tl-none px-[2.6cqw] py-[1.6cqw] shadow-xs space-y-[1.1cqw]">
             <div className="text-[2.6cqw] font-bold text-sky-600 leading-tight flex items-center gap-[1.1cqw]">
-              🤖 Bot do Partidinha
+              🤖 {copy.botName}
               <span className="bg-emerald-100 text-emerald-700 text-[2cqw] px-[1.1cqw] py-[0.3cqw] rounded-[0.8cqw] font-mono uppercase">
-                oficial
+                {copy.officialBadge}
               </span>
             </div>
             <p className="text-[2.8cqw] text-slate-800 leading-snug">
-              👋 Fala, craques! A partir de agora eu cuido das <strong>confirmações</strong>, do{" "}
-              <strong>sorteio dos times</strong> e da <strong>cobrança do Pix</strong>.
+              {copy.introPrefix}
+              <strong>{copy.introConfirmations}</strong>
+              {copy.introMiddle}
+              <strong>{copy.introDraw}</strong>
+              {copy.introAnd}
+              <strong>{copy.introPix}</strong>.
             </p>
             <div className="bg-sky-50 border border-sky-200 rounded-[1.3cqw] px-[1.6cqw] py-[1.1cqw] text-[2.4cqw] font-mono text-slate-600 leading-relaxed">
-              É só marcar o bot e digitar:
+              {copy.commandsHint}
               <br />
-              <span className="text-sky-600 font-bold">entrar</span> ·{" "}
-              <span className="text-sky-600 font-bold">sair</span> ·{" "}
-              <span className="text-sky-600 font-bold">apelido</span>
+              <span className="text-sky-600 font-bold">{copy.cmdJoin}</span> ·{" "}
+              <span className="text-sky-600 font-bold">{copy.cmdLeave}</span> ·{" "}
+              <span className="text-sky-600 font-bold">{copy.cmdNick}</span>
             </div>
             <div className="text-[2.1cqw] text-slate-400 text-right">19:02</div>
           </div>
@@ -70,7 +71,9 @@ export const WhatsAppBotJoin: React.FC = () => {
         <div className="max-w-[92%]">
           <div className="bg-white rounded-[2.1cqw] rounded-tl-none px-[2.6cqw] py-[1.6cqw] shadow-xs border-l-[1.1cqw] border-emerald-500">
             <p className="text-[2.8cqw] text-slate-800 leading-snug">
-              ✅ Grupo conectado ao app do <strong>Renan</strong>. Pode criar a primeira partida!
+              {copy.connectedPrefix}
+              <strong>Renan</strong>
+              {copy.connectedSuffix}
             </p>
             <div className="text-[2.1cqw] text-slate-400 text-right mt-[0.5cqw]">19:02</div>
           </div>
@@ -81,7 +84,7 @@ export const WhatsAppBotJoin: React.FC = () => {
           <div className="bg-white rounded-[2.1cqw] rounded-tl-none px-[2.6cqw] py-[1.6cqw] shadow-xs">
             <div className="text-[2.6cqw] font-bold text-orange-500 leading-tight">Neco</div>
             <p className="text-[2.8cqw] text-slate-800 leading-snug">
-              boaaa, chega de cobrança no pv 😂
+              {copy.reply1}
             </p>
             <div className="text-[2.1cqw] text-slate-400 text-right mt-[0.5cqw]">19:04</div>
           </div>
@@ -90,7 +93,7 @@ export const WhatsAppBotJoin: React.FC = () => {
         <div className="flex justify-end">
           <div className="bg-[#DCF8C6] rounded-[2.1cqw] rounded-tr-none px-[2.6cqw] py-[1.6cqw] shadow-xs max-w-[88%]">
             <p className="text-[2.8cqw] text-slate-800 leading-snug">
-              agora é só chegar e jogar 🔥
+              {copy.reply2}
             </p>
             <div className="text-[2.1cqw] text-slate-500/80 text-right mt-[0.5cqw] flex items-center justify-end gap-[0.5cqw]">
               19:05
@@ -106,7 +109,7 @@ export const WhatsAppBotJoin: React.FC = () => {
       <div className="shrink-0 px-[2.1cqw] pb-[2.6cqw] pt-[1.1cqw] flex items-center gap-[1.6cqw]">
         <div className="flex-1 bg-white rounded-full px-[2.6cqw] py-[1.6cqw] flex items-center gap-[1.6cqw] shadow-xs">
           <Smile className="w-[3.4cqw] h-[3.4cqw] text-slate-400 shrink-0" />
-          <span className="text-[2.6cqw] text-slate-400 flex-1">Mensagem</span>
+          <span className="text-[2.6cqw] text-slate-400 flex-1">{copy.inputPlaceholder}</span>
           <Paperclip className="w-[3.4cqw] h-[3.4cqw] text-slate-400 shrink-0" />
         </div>
         <div className="w-[7.4cqw] h-[7.4cqw] rounded-full bg-[#075E54] flex items-center justify-center shrink-0 shadow-xs">

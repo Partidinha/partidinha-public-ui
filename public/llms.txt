@@ -1,40 +1,33 @@
 # Partidinha
 
-> Partidinha é um bot de WhatsApp (com app para o administrador) que organiza peladas e jogos de futebol amador direto no grupo do WhatsApp: lista de presença automática, cobrança de quem está devendo, sorteio de times e estatísticas de gols e assistências. Produto brasileiro, conteúdo em português (pt-BR).
+> O Partidinha é uma startup brasileira de Sports Tech (PARTIDINHA INOVA SIMPLES (I.S.) — CNPJ 70.510.144/0001-73) construindo a rede social dos atletas de final de semana, unindo um bot com IA no WhatsApp a um app mobile para quem organiza e joga esportes em grupo. Disponível em português (`pt-BR`) e inglês (`?lang=en`).
 
-Os jogadores não precisam instalar nada: interagem marcando o bot no grupo com comandos simples (ex.: "@Partidinha Bot entrar"). Só o administrador usa o app (https://app.partidinha.com/) para criar o grupo, as partidas e marcar pagamentos. O Partidinha não processa pagamentos: o admin recebe por Pix/dinheiro e marca no app quem pagou.
+Os jogadores não instalam nada: interagem direto com o bot no grupo do WhatsApp. Só o organizador usa o app mobile (https://app.partidinha.com/) para criar grupos, agendar partidas, sortear times, controlar pagamentos e registrar estatísticas.
 
-## Recursos
+## Empresa, Reconhecimento e Time Fundador
 
-- Bot no WhatsApp: entra no grupo pelo link de convite e responde aos comandos na hora; ninguém precisa baixar outro app.
-- Confirmação de presença: o bot anuncia a partida e monta a lista de confirmados automaticamente.
-- Cobrança de devedores: lembretes periódicos e educados no grupo para quem ainda não pagou.
-- Controle de pagamentos: o admin marca quem pagou; opcionalmente o bot impede quem está devendo de confirmar presença nas próximas peladas.
-- Sorteio de times: times sorteados em segundos a partir da lista de confirmados.
-- Estatísticas: gols, assistências e cartões registrados durante o jogo; o bot publica o ranking de artilheiros no grupo.
-- Várias peladas na mesma conta, cada uma com configurações e cobranças próprias.
-
-## Como funciona
-
-1. O admin baixa o app, cria a conta e cadastra o time (menos de 2 minutos).
-2. Cola o link de convite do grupo do WhatsApp; o bot entra e se apresenta.
-3. Cria a partida (data, hora e valor); o bot anuncia no grupo e coleta confirmações.
-4. No dia do jogo: sorteia os times, anota os gols e o bot posta o resultado.
+- Razão Social: PARTIDINHA INOVA SIMPLES (I.S.)
+- CNPJ: 70.510.144/0001-73
+- Modelo: SaaS digital-native (B2C para organizadores e B2B2C com arenas esportivas)
+- Estágio: Em Produção · Beta Público Ativo
+- Reconhecimento: Participante do Programa Centelha 3 Tocantins — iniciativa nacional de empreendedorismo inovador promovida por MCTI e Finep (Governo Federal) com execução da FAPT e do Governo do Estado do Tocantins (https://programacentelha.com.br/to)
+- Sede: Palmas, TO — Brasil
+- Instagram: https://www.instagram.com/partidinhaapp (@partidinhaapp)
+- Contato: contato@partidinha.com
+- Time fundador:
+  - Kennedy Santos — Co-founder (App, UX e Growth) — Engenheiro de Software Sênior — https://www.linkedin.com/in/qnedy
+  - Alexandre Kavalerski — Founder (Produto e Estratégia) — Engenheiro de Software Sênior — https://www.linkedin.com/in/alexandrekavalerski
+  - Alexandre Moraes — Co-founder (Plataforma e Infra) — Engenheiro de Software Sênior — https://www.linkedin.com/in/alexandremt
 
 ## Planos e preços
 
-- Avulso por jogo (R$ 14,90/partida): sem mensalidade; bot com confirmações e lista de presença; sorteio de times e placar da partida.
-- Assinatura mensal (R$ 39,90/grupo/mês): partidas e jogadores ilimitados no grupo; bot completo com cobranças automáticas; sorteio inteligente de times; artilharia e estatísticas; notificações push e lembretes; suporte prioritário.
-- O primeiro mês da assinatura é grátis, sem cartão de crédito. Sem contrato; cancela quando quiser.
+- Avulso por jogo (R$ 14,90/partida): sem mensalidade; lista de presença, sorteio de times e placar.
+- Assinatura mensal (R$ 39,90/grupo/mês): jogos ilimitados, cobranças automáticas, sorteio equilibrado e rankings. Primeiro mês grátis sem cartão.
 
 ## Páginas
 
-- [Página inicial](https://partidinha.com/): apresentação do produto, recursos, como funciona, planos, depoimentos e perguntas frequentes.
-- [Termos de Uso](https://partidinha.com/termos-de-uso): regras de uso do app e do bot, pagamentos, responsabilidades e cancelamento de conta.
-- [Política de Privacidade](https://partidinha.com/politica-de-privacidade): como o Partidinha coleta, usa e protege dados de administradores e jogadores, conforme a LGPD.
-- [App do administrador](https://app.partidinha.com/): criar conta, grupos e partidas.
-
-## Optional
-
-- [llms-full.txt](https://partidinha.com/llms-full.txt): versão completa com perguntas frequentes e detalhes dos recursos.
-- Contato: contato@partidinha.com
+- [Página inicial (PT)](https://partidinha.com/) | [Home (EN)](https://partidinha.com/?lang=en)
+- [Sobre o Partidinha (PT)](https://partidinha.com/sobre) | [About Partidinha (EN)](https://partidinha.com/sobre?lang=en)
+- [Termos de Uso](https://partidinha.com/termos-de-uso)
+- [Política de Privacidade](https://partidinha.com/politica-de-privacidade)
+- [App do administrador](https://app.partidinha.com/)

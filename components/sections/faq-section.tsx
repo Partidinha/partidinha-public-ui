@@ -2,9 +2,11 @@
 
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { FAQS } from "@/lib/copy";
+import type { Lang } from "@/lib/lang";
+import { getDictionary } from "@/lib/i18n";
 
-export const FaqSection: React.FC = () => {
+export const FaqSection: React.FC<{ lang?: Lang }> = ({ lang = "pt" }) => {
+  const copy = getDictionary(lang).faq;
   const [openIds, setOpenIds] = useState<number[]>([]);
 
   const toggleFaq = (id: number) => {
@@ -18,15 +20,15 @@ export const FaqSection: React.FC = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 space-y-3 gsap-reveal">
           <span className="bg-sky-100 text-sky-700 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider inline-block border border-sky-200">
-            Dúvidas Frequentes
+            {copy.badge}
           </span>
           <h2 id="faq-title" className="headline-title text-3xl font-display text-slate-900 tracking-tight">
-            Ainda com dúvida?
+            {copy.title}
           </h2>
         </div>
 
         <div className="space-y-4">
-          {FAQS.map((faq) => {
+          {copy.items.map((faq) => {
             const isOpen = openIds.includes(faq.id);
             const buttonId = `faq-pergunta-${faq.id}`;
             const panelId = `faq-resposta-${faq.id}`;
@@ -53,8 +55,6 @@ export const FaqSection: React.FC = () => {
                     />
                   </button>
                 </h3>
-                {/* Always rendered (toggled via `hidden`) so aria-controls points at a real element.
-                    No role="region": with 7 panels that would flood the landmark list. */}
                 <div
                   id={panelId}
                   hidden={!isOpen}
