@@ -1,106 +1,133 @@
 "use client";
 
 import React from "react";
-import type { ImageProps } from "next/image";
-import { Bot, CheckCircle2, Banknote, Shuffle, BarChart3, Clock } from "lucide-react";
+import { MessageSquare, ShieldCheck, Video } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import type { Lang } from "@/lib/lang";
 import { getDictionary } from "@/lib/i18n";
-import { FeatureCard, FeatureType } from "@/components/ui/grid-feature-cards";
+import { cn } from "@/lib/utils";
+import {
+  GameDayVideosStage,
+  PaymentsControlStage,
+  WhatsAppListStage,
+} from "@/components/sections/features-mockups";
 
-import Times from "../../app/times.webp";
-import Stats from "../../app/match.webp";
-import BotWhatsapp from "../../app/bot-1.webp";
-import CheckIn from "../../app/checkin.webp";
-import Charges from "../../app/cobranca-2.webp";
-import Payments from "../../app/pagamentos.jpeg";
-
-const FEATURE_ICONS: Record<number, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
-  0: Bot,
-  1: CheckCircle2,
-  2: Banknote,
-  3: Shuffle,
-  4: BarChart3,
-  5: Clock,
-};
-
-const FEATURE_IMAGES: Record<number, ImageProps["src"]> = {
-  0: BotWhatsapp,
-  1: CheckIn,
-  2: Charges,
-  3: Times,
-  4: Stats,
-  5: Payments,
-};
+const PILLAR_ICONS = [MessageSquare, ShieldCheck, Video] as const;
 
 export const FeaturesSection: React.FC<{ lang?: Lang }> = ({ lang = "pt" }) => {
   const shouldReduceMotion = useReducedMotion();
   const copy = getDictionary(lang).features;
 
+  const stages = [
+    <WhatsAppListStage key="wa" copy={copy.mockups.whatsapp} />,
+    <PaymentsControlStage key="pay" copy={copy.mockups.payments} />,
+    <GameDayVideosStage key="game" copy={copy.mockups.gameday} />,
+  ];
+
   return (
-    <section id="features" aria-labelledby="features-title" className="py-16 sm:py-24 bg-white border-b border-sky-100 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
-        <div className="text-center max-w-3xl mx-auto mb-16 space-y-3 gsap-reveal">
-          <span className="bg-sky-100 text-sky-700 px-3.5 py-1 rounded-full text-xs font-bold uppercase tracking-wider inline-block border border-sky-200 shadow-xs">
+    <section
+      id="features"
+      aria-labelledby="features-title"
+      className="relative py-20 sm:py-28 lg:py-32 bg-white border-b border-sky-100/80 overflow-hidden"
+    >
+      {/* Subtle top editorial glow */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[900px] h-[340px] bg-radial from-sky-200/35 via-sky-100/10 to-transparent blur-3xl"
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        {/* Section Header — lean & direct (no filler subtitle) */}
+        <div className="text-center max-w-3xl mx-auto mb-16 sm:mb-24 space-y-4 gsap-reveal">
+          <span className="billow-glass-pill-light inline-flex items-center gap-2 px-4 py-1.5 text-xs font-bold uppercase tracking-wider">
+            <span
+              aria-hidden="true"
+              className="w-1.5 h-1.5 rounded-full bg-sky-500"
+            />
             {copy.subtitle}
           </span>
           <h2
             id="features-title"
-            className="headline-title text-3xl sm:text-5xl font-display text-slate-900 tracking-tight"
+            className="headline-title text-3xl sm:text-5xl font-display text-slate-900 tracking-tight leading-[1.1]"
             dangerouslySetInnerHTML={{ __html: copy.titleHtml }}
           />
-          <p className="text-slate-600 text-base">{copy.description}</p>
         </div>
 
-        <AnimatedGrid shouldReduceMotion={shouldReduceMotion}>
-          {copy.items.map((item, index) => {
-            const feature: FeatureType = {
-              title: item.title,
-              icon: FEATURE_ICONS[index] || Bot,
-              description: item.description,
-              image: FEATURE_IMAGES[index],
-              imageAlt: item.imageAlt,
-            };
+        {/* 3 Alternating Editorial Pillars */}
+        <div className="space-y-20 sm:space-y-28 lg:space-y-32">
+          {copy.pillars.map((pillar, index) => {
+            const Icon = PILLAR_ICONS[index] ?? MessageSquare;
+            const isReversed = index % 2 === 1;
+            const headingId = `feature-pillar-${index + 1}`;
+
+            const content = (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 xl:gap-16 items-center">
+                {/* Editorial Copy Column */}
+                <div
+                  className={cn(
+                    "lg:col-span-5 space-y-4",
+                    isReversed ? "lg:order-2" : "lg:order-1"
+                  )}
+                >
+                  <div className="inline-flex items-center gap-2 rounded-full bg-sky-50 border border-sky-200/80 px-3.5 py-1 text-xs font-bold tracking-wide text-sky-700 shadow-2xs">
+                    <Icon aria-hidden="true" className="w-3.5 h-3.5" />
+                    <span>{pillar.eyebrow}</span>
+                  </div>
+
+                  <h3
+                    id={headingId}
+                    className="font-display text-2xl sm:text-3xl lg:text-[2.15rem] text-slate-900 tracking-tight leading-[1.15]"
+                  >
+                    {pillar.title}
+                  </h3>
+
+                  <p className="text-slate-600 text-base sm:text-[17px] leading-relaxed max-w-md">
+                    {pillar.description}
+                  </p>
+                </div>
+
+                {/* Product Focal Stage Column */}
+                <div
+                  className={cn(
+                    "lg:col-span-7",
+                    isReversed ? "lg:order-1" : "lg:order-2"
+                  )}
+                >
+                  {stages[index]}
+                </div>
+              </div>
+            );
+
+            if (shouldReduceMotion) {
+              return (
+                <article key={index} aria-labelledby={headingId}>
+                  {content}
+                </article>
+              );
+            }
 
             return (
-              <li key={index} className="relative group border-sky-200/80 border-dashed lg:odd:border-r border-b">
-                <FeatureCard
-                  feature={feature}
-                  className="h-full bg-sky-50/20 hover:bg-sky-50/70 transition-colors duration-300"
-                />
-              </li>
+              <motion.article
+                key={index}
+                aria-labelledby={headingId}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{
+                  once: true,
+                  amount: "some",
+                  margin: "0px 0px -40px 0px",
+                }}
+                transition={{
+                  duration: 0.6,
+                  ease: [0.22, 1, 0.36, 1],
+                }}
+              >
+                {content}
+              </motion.article>
             );
           })}
-        </AnimatedGrid>
+        </div>
       </div>
     </section>
   );
 };
-
-function AnimatedGrid({
-  children,
-  shouldReduceMotion,
-}: {
-  children: React.ReactNode;
-  shouldReduceMotion: boolean | null;
-}) {
-  if (shouldReduceMotion) {
-    return (
-      <ul className="grid grid-cols-1 lg:grid-cols-2 border border-dashed border-sky-300/80 rounded-3xl overflow-hidden shadow-xs bg-sky-50/10">
-        {children}
-      </ul>
-    );
-  }
-
-  return (
-    <motion.ul
-      initial={{ filter: "blur(4px)", translateY: -8, opacity: 0 }}
-      whileInView={{ filter: "blur(0px)", translateY: 0, opacity: 1 }}
-      viewport={{ once: true }}
-      transition={{ delay: 0.2, duration: 0.8 }}
-      className="grid grid-cols-1 lg:grid-cols-2 border border-dashed border-sky-300/80 rounded-3xl overflow-hidden shadow-xs bg-sky-50/10"
-    >
-      {children}
-    </motion.ul>
-  );
-}
