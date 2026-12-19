@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { HeroSection } from "@/components/sections/hero-section";
-import { ProblemSection } from "@/components/sections/problem-section";
 import { FeaturesSection } from "@/components/sections/features-section";
 import { HowItWorksSection } from "@/components/sections/how-it-works-section";
 import { TestimonialsSection } from "@/components/sections/testimonials-section";
@@ -39,7 +38,6 @@ export const HomePageClient: React.FC<{ lang?: Lang }> = ({ lang = "pt" }) => {
       >
         <main>
           <HeroSection selectedHeadlineKey={selectedHeadlineKey} lang={lang} />
-          <ProblemSection lang={lang} />
           <FeaturesSection lang={lang} />
           <HowItWorksSection lang={lang} />
           <TestimonialsSection lang={lang} />
